@@ -1,0 +1,43 @@
+{
+  "name": "n8n-nodes-ai-agent-langfuse-local",
+  "version": "0.1.0",
+  "description": "AI Agent node (baseado no n8n-nodes-langchain.agent v2.21.0) com tracing para Langfuse",
+  "keywords": [
+    "n8n-community-node-package"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "seu-nome"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "eslint nodes credentials --ext .ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/LangfuseApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/AgentLangfuse/AgentLangfuse.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "eslint": "^8.57.0",
+    "n8n-workflow": "^1.60.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "@langchain/classic": "^1.0.27",
+    "@langchain/core": "^1.1.0",
+    "langfuse-langchain": "^3.29.0",
+    "zod": "3.25.67",
+    "zod-to-json-schema": "^3.25.2"
+  }
+}
